@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A2F760F0-2D3A-4D35-9A27-2C32A0C01E6B}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>TvEngine</RootNamespace>
+    <AssemblyName>DirecTV_SHEF</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType><Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath><DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport><WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Common.Utils"><HintPath>C:\Program Files\Team MediaPortal\MediaPortal TV Server\Common.Utils.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Gentle.Common"><HintPath>C:\Program Files\Team MediaPortal\MediaPortal TV Server\Gentle.Common.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Gentle.Framework"><HintPath>C:\Program Files\Team MediaPortal\MediaPortal TV Server\Gentle.Framework.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="PluginBase"><HintPath>C:\Program Files\Team MediaPortal\MediaPortal TV Server\PluginBase.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="SetupControls"><HintPath>C:\Program Files\Team MediaPortal\MediaPortal TV Server\SetupControls.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="TvBusinessLayer"><HintPath>C:\Program Files\Team MediaPortal\MediaPortal TV Server\TvBusinessLayer.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="TvControl"><HintPath>C:\Program Files\Team MediaPortal\MediaPortal TV Server\TvControl.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="TVDatabase"><HintPath>C:\Program Files\Team MediaPortal\MediaPortal TV Server\TVDatabase.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="TvLibrary.Interfaces"><HintPath>C:\Program Files\Team MediaPortal\MediaPortal TV Server\TvLibrary.Interfaces.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="System" /><Reference Include="System.Core" /><Reference Include="System.Data" /><Reference Include="System.Drawing" /><Reference Include="System.Windows.Forms" /><Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DirecTV_Option.cs" />
+    <Compile Include="DirecTV_Receiver.cs" />
+    <Compile Include="DirecTV_SHEF.cs" />
+    <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="DirecTV_SHEFSetup.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="DirecTV_SHEFSetup.Designer.cs"><DependentUpon>DirecTV_SHEFSetup.cs</DependentUpon></Compile>
+    <Compile Include="Properties\Resources.Designer.cs"><AutoGen>True</AutoGen><DependentUpon>Resources.resx</DependentUpon></Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="DirecTV_SHEFSetup.resx"><DependentUpon>DirecTV_SHEFSetup.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx"><Generator>ResXFileCodeGenerator</Generator><LastGenOutput>Resources.Designer.cs</LastGenOutput></EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
